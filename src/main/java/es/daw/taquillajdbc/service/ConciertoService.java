@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.time.chrono.ChronoLocalDate;
 import java.time.temporal.TemporalAccessor;
+import java.util.Comparator;
 import java.util.List;
 
 @Service
@@ -26,12 +27,32 @@ public class ConciertoService {
 
 
     /** Todos los filtros son opcionales: si llega null, ese filtro no se aplica. */
-    public List<Concierto> buscar(Integer salaId, Integer anioDesde, Integer anioHasta) {
+    public List<Concierto> buscar(Integer salaId, Integer anioDesde, Integer anioHasta, String artista, boolean soloProximos, Integer mostrar, String orden) {
+
+        LocalDate fechaProxima = LocalDate.now();
+
+        if(mostrar == null){
+            mostrar = conciertoRepository.findAll().size();
+        }
+
+        Comparator<Concierto> comparador;
+        if ("fecha".equalsIgnoreCase(orden)) {
+            comparador = Comparator.comparing(Concierto::getFecha).reversed().thenComparing(Concierto::getArtista);
+        } else if ("artista".equalsIgnoreCase(orden)) {
+            comparador = Comparator.comparing(Concierto::getArtista);
+        } else {
+            comparador = Comparator.comparing((Concierto c) -> c.getSala().getNombre())
+                    .thenComparing(Concierto::getFecha);
+        }
+
         return conciertoRepository.findAll().stream()
                 .filter(c -> salaId == null || c.getSala().getId().equals(salaId))
                 .filter(c -> anioDesde == null || c.getFecha().getYear() >= anioDesde)
                 .filter(c -> anioHasta == null || c.getFecha().getYear() <= anioHasta)
-                .toList();
+                .filter(c -> artista == null || c.getArtista().equals(artista))
+                .filter(c -> !soloProximos || c.getFecha().isAfter(fechaProxima))
+                .limit(mostrar).sorted(comparador).toList();
+
     }
 
     public Concierto buscarPorCodigo(String codigo) {

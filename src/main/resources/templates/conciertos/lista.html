@@ -49,6 +49,35 @@
                 <a th:href="@{/conciertos}" class="btn btn-outline-secondary">Limpiar</a>
             </div>
         </div>
+        <div th:fragment="camposFiltro" class="row g-2 align-items-start mt-1">
+            <div class="col-md-4">
+                <label for="artista" class="form-label">Artista</label>
+                <input type="text" th:field="*{artista}" class="form-control">
+            </div>
+            <div class="col-md-2">
+                <label for="mostrar" class="form-label">Mostrar</label>
+                <input type="text" inputmode="numeric" th:field="*{mostrar}" class="form-control"
+                       th:classappend="${#fields.hasErrors('mostrar')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{mostrar}">Error</div>
+            </div>
+            <div class="col-md-3">
+                <label for="orden" class="form-label">Ordenar por</label>
+                <select th:field="*{orden}" class="form-select">
+                    <option value="fecha">Fecha</option>
+                    <option value="artista">Artista</option>
+                </select>
+            </div>
+            <div class="col-md-3 d-flex align-items-center" style="padding-top: 2rem;">
+                <div class="form-check">
+                    <input type="checkbox" th:field="*{soloProximos}" class="form-check-input">
+                    <label class="form-check-label" th:for="${#ids.prev('soloProximos')}">
+                        Solo próximos
+                    </label>
+                </div>
+            </div>
+        </div>
+
+
     </form>
 
     <!-- Si hay errores en el filtro, "conciertos" no está en el modelo -->

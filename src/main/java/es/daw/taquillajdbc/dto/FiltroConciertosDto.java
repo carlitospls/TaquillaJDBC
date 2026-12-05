@@ -19,4 +19,18 @@ public class FiltroConciertosDto {
     @Min(value = 2000, message = "{filtro.anio.rango}")
     @Max(value = 2100, message = "{filtro.anio.rango}")
     private Integer anioHasta;
+
+    private String artista;
+
+    private boolean soloProximos;
+
+    @Min(value = 1, message = "Debe estar entre 1 y 20")
+    @Max(value = 20, message = "Debe estar entre 1 y 20")
+    private Integer mostrar;
+
+    private String orden;
+
+
+
+
 }

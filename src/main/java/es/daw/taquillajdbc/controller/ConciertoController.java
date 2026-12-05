@@ -53,7 +53,7 @@ public class ConciertoController {
 
         // Con errores no se añade "conciertos": la vista no muestra la tabla
         if (!result.hasErrors()) {
-            List<ConciertoDto> conciertos = conciertoService.buscar(filtro.getSalaId(), desde, hasta).stream()
+            List<ConciertoDto> conciertos = conciertoService.buscar(filtro.getSalaId(), desde, hasta, filtro.getArtista(), filtro.isSoloProximos(),filtro.getMostrar(), filtro.getOrden() ).stream()
                     .map(conciertoMapper::toDto)
                     .toList();
             model.addAttribute("conciertos", conciertos);

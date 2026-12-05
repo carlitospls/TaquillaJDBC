@@ -8,10 +8,10 @@
     <input type="text" th:field="*{artista}" class="form-control">
   </div>
   <div class="col-md-2">
-    <label for="limite" class="form-label">Mostrar</label>
-    <input type="text" inputmode="numeric" th:field="*{limite}" class="form-control"
-           th:classappend="${#fields.hasErrors('limite')} ? 'is-invalid'">
-    <div class="invalid-feedback" th:errors="*{limite}">Error</div>
+    <label for="mostrar" class="form-label">Mostrar</label>
+    <input type="text" inputmode="numeric" th:field="*{mostrar}" class="form-control"
+           th:classappend="${#fields.hasErrors('mostrar')} ? 'is-invalid'">
+    <div class="invalid-feedback" th:errors="*{mostrar}">Error</div>
   </div>
   <div class="col-md-3">
     <label for="orden" class="form-label">Ordenar por</label>
