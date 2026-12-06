@@ -44,6 +44,7 @@ public class ConciertoDto {
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate fecha;
 
+    @NotNull(message = "El número de entradas es obligatorio")
     @Min(value = 0, message = "Debe estar entre 0 y 500")
     @Max(value = 500, message = "Debe estar entre 0 y 500")
     private Integer entradas;
