@@ -65,6 +65,7 @@
                 <select th:field="*{orden}" class="form-select">
                     <option value="fecha">Fecha</option>
                     <option value="artista">Artista</option>
+                    <option value="sala">Sala</option>
                 </select>
             </div>
             <div class="col-md-3 d-flex align-items-center" style="padding-top: 2rem;">
@@ -109,7 +110,7 @@
                     <td th:text="${c.artista}">Artista</td>
                     <td th:text="${c.salaNombre}">Sala</td>
                     <td th:text="${#temporals.format(c.fecha, 'dd/MM/yyyy')}">01/01/2000</td>
-                    <td th:text="${c.entradas == 0} ? 'Agotado' : (${c.entradas} <= 10 ? '!Últimas!': ${c.entradas})">0</td>
+                    <td th:text="${c.entradas == 0} ? 'Agotado' : (${c.entradas} <= 10 ? ('!Últimas ' + ${c.entradas} + '!'): ${c.entradas})">0</td>
 <!--                    <td th:text="${l.ejemplares == 0} ? 'Agotado' : (${l.ejemplares} == 99 ? 'Completo' : ${l.ejemplares})">0</td>-->
                     <td>
                         <a th:href="@{/conciertos/editar/{codigo}(codigo=${c.codigo})}"
