@@ -117,7 +117,7 @@ public class ConciertoController {
                          RedirectAttributes redirectAttributes) {
         try {
             conciertoService.vender(codigo);
-            redirectAttributes.addFlashAttribute("mensaje", "Concierto con código " + codigo + " vendido");
+            redirectAttributes.addFlashAttribute("mensaje", "Concierto con código " + codigo + " vendido. Quedan " + conciertoService.buscarPorCodigo(codigo).getEntradas() + " entradas" );
         } catch (EntradasAgotadasException | ConciertoCelebradoException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
 
