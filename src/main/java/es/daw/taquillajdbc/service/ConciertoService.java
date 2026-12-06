@@ -36,22 +36,23 @@ public class ConciertoService {
         }
 
         Comparator<Concierto> comparador;
-        if ("fecha".equalsIgnoreCase(orden)) {
-            comparador = Comparator.comparing(Concierto::getFecha).reversed().thenComparing(Concierto::getArtista);
-        } else if ("artista".equalsIgnoreCase(orden)) {
+        if("artista".equalsIgnoreCase(orden)){
             comparador = Comparator.comparing(Concierto::getArtista);
-        } else {
-            comparador = Comparator.comparing((Concierto c) -> c.getSala().getNombre())
-                    .thenComparing(Concierto::getFecha);
+        } else if  ("sala".equalsIgnoreCase(orden)) {
+            comparador = Comparator.comparing((Concierto c) -> c.getSala().getNombre()).thenComparing(Concierto::getFecha);
+        }
+        else {
+            comparador = Comparator.comparing(Concierto::getFecha).reversed().thenComparing(Concierto::getArtista);
         }
 
         return conciertoRepository.findAll().stream()
                 .filter(c -> salaId == null || c.getSala().getId().equals(salaId))
                 .filter(c -> anioDesde == null || c.getFecha().getYear() >= anioDesde)
                 .filter(c -> anioHasta == null || c.getFecha().getYear() <= anioHasta)
-                .filter(c -> artista == null || c.getArtista().equals(artista))
+                .filter(c -> artista == null || artista.isBlank()
+                        || c.getArtista().toLowerCase().contains(artista.toLowerCase()))
                 .filter(c -> !soloProximos || c.getFecha().isAfter(fechaProxima))
-                .limit(mostrar).sorted(comparador).toList();
+                .sorted(comparador).limit(mostrar).toList();
 
     }
 
