@@ -13,7 +13,7 @@ Gestión de conciertos y salas con Spring Boot MVC, Thymeleaf y JDBC sobre H2.
 ## Ejercicios
 
 - [x] **1. Entradas y venta:** columna nueva validada, venta por `POST` con reglas de negocio y mensajes flash (PRG).
-- [ ] **2. Filtro ampliado:** artista, solo próximos, ordenación y límite con API Stream.
+- [X] **2. Filtro ampliado:** artista, solo próximos, ordenación y límite con API Stream.
 - [ ] **3. Estadísticas por sala:** consulta agregada (`LEFT JOIN` + `COUNT` + `COALESCE`) devuelta como DTO.
 
 ## Ejecutar
